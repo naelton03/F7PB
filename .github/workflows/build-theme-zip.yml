@@ -1,0 +1,31 @@
+name: Build WordPress Theme ZIP
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-theme-zip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate theme structure
+        run: |
+          test -f f7pb-mvp/style.css
+          test -f f7pb-mvp/functions.php
+
+      - name: Build Playground-ready ZIP
+        run: ./build-theme-zip.sh
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7pb-mvp-theme-zip
+          path: dist/f7pb-mvp.zip
+          if-no-files-found: error

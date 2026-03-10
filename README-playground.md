@@ -58,3 +58,11 @@ Em **Settings → Reading**, defina:
 ## 7) Permalinks
 Se alguma rota não abrir:
 - **Settings → Permalinks → Save Changes**.
+
+## CI / Pipeline para gerar o ZIP
+Este repositório possui uma pipeline em `.github/workflows/build-theme-zip.yml` que:
+1. Valida estrutura mínima do tema (`f7pb-mvp/style.css` e `f7pb-mvp/functions.php`).
+2. Executa `./build-theme-zip.sh`.
+3. Publica o arquivo `dist/f7pb-mvp.zip` como artifact (`f7pb-mvp-theme-zip`).
+
+Você pode baixar o ZIP pronto direto nos artifacts da execução do GitHub Actions.
