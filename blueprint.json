@@ -1,0 +1,25 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/",
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "F7PB Playground",
+        "blogdescription": "MVP Futebol 7 da Paraíba"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginZipFile": {
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/plugin/advanced-custom-fields.latest-stable.zip"
+      }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "advanced-custom-fields/acf.php"
+    }
+  ]
+}

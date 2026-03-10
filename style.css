@@ -1,0 +1,14 @@
+/*
+Theme Name: F7PB MVP
+Theme URI: https://example.com/f7pb
+Author: F7PB
+Description: Tema MVP do portal Futebol 7 da Paraíba preparado para WordPress Playground.
+Version: 1.1.0
+Requires at least: 6.0
+Tested up to: 6.5
+Text Domain: f7pb-mvp
+*/
+
+body {
+  background: #f3f4f6;
+}
